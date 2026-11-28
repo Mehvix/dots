@@ -201,7 +201,7 @@
             "keys": "ctrl+shift+f10"
         },
         {
-            "id": "Terminal.OpenNewTab",
+            "id": "Terminal.DuplicateTab",
             "keys": "ctrl+shift+t"
         },
         {

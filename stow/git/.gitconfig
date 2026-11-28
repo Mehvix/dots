@@ -10,6 +10,7 @@
     #pager = delta
 	excludesFile = ~/.gitignore_global
 	askpass = git-gui--askpass
+	hooksPath = ~/.config/git/hooks
 
 [github]
     user = Mehvix

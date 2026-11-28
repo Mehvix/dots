@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Reject ASCII case conflicts in the snapshot that will be committed.
+set -o pipefail
+export LC_ALL=C
+
+check_paths() {
+  local -A seen=()
+  local entry kind key previous
+
+  while IFS= read -r -d '' entry; do
+    kind=file
+    while :; do
+      key=${entry,,}
+      previous=${seen[$key]-}
+      if [[ -n $previous ]]; then
+        if [[ $previous != "$kind:$entry" ]]; then
+          printf 'Error: case-conflicting index paths: %q (%s) and %q (%s)\n' \
+            "${previous#*:}" "${previous%%:*}" "$entry" "$kind" >&2
+          return 1
+        fi
+        # This exact entry and its parent directories were already checked.
+        break
+      fi
+      seen[$key]="$kind:$entry"
+
+      [[ $entry == */* ]] || break
+      entry=${entry%/*}
+      kind=directory
+    done
+  done
+  return 0
+}
+
+git ls-files --cached --full-name -z | check_paths

@@ -1,0 +1,3 @@
+source = ../../stow/pi
+target = %USERPROFILE%
+ignore = ^\s*"lastChangelogVersion"\s*:

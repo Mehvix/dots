@@ -1,5 +1,15 @@
 Set-PSReadLineOption -EditMode Emacs    # MUST precede the oh-my-posh init below, as this resets ALL PSReadLine key handlers to the mode's default
 
+# STFU
+$ErrorView = 'CategoryView'
+if (Get-Command Get-PSSubsystem -ErrorAction SilentlyContinue) {
+    foreach ($feedback in (Get-PSSubsystem -Kind FeedbackProvider).Implementations) {
+        if ($feedback.Name -eq 'General Feedback') {
+            [System.Management.Automation.Subsystem.SubsystemManager]::UnregisterSubsystem('FeedbackProvider', $feedback.Id)
+        }
+    }
+}
+
 # --- oh-my-posh: cached + trimmed init ---
 # oh-my-posh renders by spawning its 20MB binary, and process creation is slow
 # on this box (EDR scans every launch, ~350ms each). We cache the generated init
@@ -44,6 +54,10 @@ function prompt {
     $p = & $__promptInner   # first: omp reads $? / $LASTEXITCODE, which any statement here would clobber
     $e = [char]27
     [Console]::Write("$e[?1000l$e[?1002l$e[?1003l$e[?1006l$e[?1004l$e[?2004l$e[?25h")
+    # dupe cwd
+    if ($env:WT_SESSION -and $PWD.Provider.Name -eq 'FileSystem') {
+        [Console]::Write("$e]9;9;`"$($PWD.ProviderPath)`"$e\")
+    }
     $p
 }
 
