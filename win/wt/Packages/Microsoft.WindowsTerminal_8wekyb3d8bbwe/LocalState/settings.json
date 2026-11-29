@@ -14,14 +14,6 @@
         {
             "command":
             {
-                "action": "splitPane",
-                "split": "auto"
-            },
-            "id": "User.splitPane.91AB55B1"
-        },
-        {
-            "command":
-            {
                 "action": "closeTab"
             },
             "id": "User.closeTab.0"
@@ -79,6 +71,14 @@
         {
             "id": "Terminal.DuplicatePaneAuto",
             "keys": "alt+shift+d"
+        },
+        {
+            "id": "Terminal.DuplicatePaneDown",
+            "keys": "alt+shift+-"
+        },
+        {
+            "id": "Terminal.DuplicatePaneRight",
+            "keys": "alt+shift+plus"
         },
         {
             "id": "User.sendInput.8F63D3A9",
@@ -181,7 +181,7 @@
             "keys": "ctrl+shift+end"
         },
         {
-            "id": "User.splitPane.91AB55B1",
+            "id": "Terminal.DuplicatePaneAuto",
             "keys": "ctrl+shift+enter"
         },
         {

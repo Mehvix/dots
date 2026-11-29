@@ -1,6 +1,6 @@
 {
   "$schema": "https://aka.ms/winget-packages.schema.2.0.json",
-  "CreationDate": "2026-10-17T16:14:20.484514+00:00",
+  "CreationDate": "2026-11-28T22:00:15.368008+00:00",
   "Sources": [
     {
       "Packages": [
@@ -41,10 +41,16 @@
           "PackageIdentifier": "Discord.Discord"
         },
         {
+          "PackageIdentifier": "FreeCAD.FreeCAD.Weekly"
+        },
+        {
           "PackageIdentifier": "Genymobile.scrcpy"
         },
         {
           "PackageIdentifier": "GermanCoding.SyncTrayzor"
+        },
+        {
+          "PackageIdentifier": "GIMP.GIMP"
         },
         {
           "PackageIdentifier": "Git.Git"
@@ -69,6 +75,9 @@
         },
         {
           "PackageIdentifier": "junegunn.fzf"
+        },
+        {
+          "PackageIdentifier": "KDE.Kdenlive"
         },
         {
           "PackageIdentifier": "KeePassXCTeam.KeePassXC"
@@ -135,6 +144,9 @@
         },
         {
           "PackageIdentifier": "Syncthing.Syncthing"
+        },
+        {
+          "PackageIdentifier": "Tailscale.Tailscale"
         },
         {
           "PackageIdentifier": "TTYPlus.MTPuTTY"

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Git runs this after a merge-based pull, including fast-forwards.
+case $OSTYPE in
+  msys*|cygwin*) ;;
+  *) exit 0 ;;
+esac
+[[ -f win/stoh.py ]] && command -v uv >/dev/null || exit 0
+exec uv run --offline --script win/stoh.py status --all --brief >&2

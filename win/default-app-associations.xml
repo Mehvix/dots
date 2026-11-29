@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DefaultAssociations>
+  <Association Identifier=".3fr" ProgId="Oculante.Image" ApplicationName="Oculante" />
+  <Association Identifier=".3g2" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".3gp" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".3gp2" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".3gpp" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".aac" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".ac3" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".adt" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".adts" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".amr" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".ari" ProgId="Oculante.Image" ApplicationName="Oculante" />
+  <Association Identifier=".arw" ProgId="Oculante.Image" ApplicationName="Oculante" />
+  <Association Identifier=".asf" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".avci" ProgId="AppX9rkaq77s0jzh1tyccadx9ghba15r6t3h" ApplicationName="Photos" />
+  <Association Identifier=".avi" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".avif" ProgId="Oculante.Image" ApplicationName="Oculante" />
+  <Association Identifier=".bay" ProgId="AppX9rkaq77s0jzh1tyccadx9ghba15r6t3h" ApplicationName="Photos" />
+  <Association Identifier=".bmp" ProgId="Oculante.Image" ApplicationName="Oculante" />
+  <Association Identifier=".cab" ProgId="CABFolder" ApplicationName="Windows Explorer" />
+  <Association Identifier=".cap" ProgId="AppX9rkaq77s0jzh1tyccadx9ghba15r6t3h" ApplicationName="Photos" />
+  <Association Identifier=".cfg" ProgId="Applications\notepad++.exe" ApplicationName="Notepad++" />
+  <Association Identifier=".cr2" ProgId="Oculante.Image" ApplicationName="Oculante" />
+  <Association Identifier=".cr3" ProgId="AppX9rkaq77s0jzh1tyccadx9ghba15r6t3h" ApplicationName="Photos" />
+  <Association Identifier=".crw" ProgId="AppX9rkaq77s0jzh1tyccadx9ghba15r6t3h" ApplicationName="Photos" />
+  <Association Identifier=".dcr" ProgId="AppX9rkaq77s0jzh1tyccadx9ghba15r6t3h" ApplicationName="Photos" />
+  <Association Identifier=".dcs" ProgId="AppX9rkaq77s0jzh1tyccadx9ghba15r6t3h" ApplicationName="Photos" />
+  <Association Identifier=".dib" ProgId="AppX43hnxtbyyps62jhe9sqpdzxn1790zetc" ApplicationName="Photos" />
+  <Association Identifier=".divx" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".dng" ProgId="Oculante.Image" ApplicationName="Oculante" />
+  <Association Identifier=".drf" ProgId="AppX9rkaq77s0jzh1tyccadx9ghba15r6t3h" ApplicationName="Photos" />
+  <Association Identifier=".ec3" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".eip" ProgId="AppX9rkaq77s0jzh1tyccadx9ghba15r6t3h" ApplicationName="Photos" />
+  <Association Identifier=".emf" ProgId="AppXcesbfs704v2mjbts9dkr42s9vmrhxbkj" ApplicationName="Paint" />
+  <Association Identifier=".erf" ProgId="Oculante.Image" ApplicationName="Oculante" />
+  <Association Identifier=".fff" ProgId="AppX9rkaq77s0jzh1tyccadx9ghba15r6t3h" ApplicationName="Photos" />
+  <Association Identifier=".flac" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".gif" ProgId="Oculante.Image" ApplicationName="Oculante" />
+  <Association Identifier=".heic" ProgId="Oculante.Image" ApplicationName="Oculante" />
+  <Association Identifier=".heif" ProgId="Oculante.Image" ApplicationName="Oculante" />
+  <Association Identifier=".hif" ProgId="Oculante.Image" ApplicationName="Oculante" />
+  <Association Identifier=".htm" ProgId="BraveHTML.GXQPVXTGBEPAQFKOET2UNYTRJQ" ApplicationName="Brave" />
+  <Association Identifier=".html" ProgId="BraveHTML.GXQPVXTGBEPAQFKOET2UNYTRJQ" ApplicationName="Brave" />
+  <Association Identifier=".ico" ProgId="Oculante.Image" ApplicationName="Oculante" />
+  <Association Identifier=".iiq" ProgId="AppX9rkaq77s0jzh1tyccadx9ghba15r6t3h" ApplicationName="Photos" />
+  <Association Identifier=".inf" ProgId="AppXzwr976v2e060wada4gabrk1x69h2dbwy" ApplicationName="Notepad" />
+  <Association Identifier=".ini" ProgId="Applications\notepad++.exe" ApplicationName="Notepad++" />
+  <Association Identifier=".jfif" ProgId="Oculante.Image" ApplicationName="Oculante" />
+  <Association Identifier=".jpe" ProgId="Oculante.Image" ApplicationName="Oculante" />
+  <Association Identifier=".jpeg" ProgId="Oculante.Image" ApplicationName="Oculante" />
+  <Association Identifier=".jpg" ProgId="Oculante.Image" ApplicationName="Oculante" />
+  <Association Identifier=".jxr" ProgId="AppX43hnxtbyyps62jhe9sqpdzxn1790zetc" ApplicationName="Photos" />
+  <Association Identifier=".k25" ProgId="AppX9rkaq77s0jzh1tyccadx9ghba15r6t3h" ApplicationName="Photos" />
+  <Association Identifier=".kdc" ProgId="AppX9rkaq77s0jzh1tyccadx9ghba15r6t3h" ApplicationName="Photos" />
+  <Association Identifier=".log" ProgId="Applications\notepad++.exe" ApplicationName="Notepad++" />
+  <Association Identifier=".m1v" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".m2t" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".m2ts" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".m2v" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".m3u" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".m4a" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".m4r" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".m4v" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".md" ProgId="Applications\notepad++.exe" ApplicationName="Notepad++" />
+  <Association Identifier=".mef" ProgId="AppX9rkaq77s0jzh1tyccadx9ghba15r6t3h" ApplicationName="Photos" />
+  <Association Identifier=".mhtml" ProgId="BraveHTML.GXQPVXTGBEPAQFKOET2UNYTRJQ" ApplicationName="Brave" />
+  <Association Identifier=".mka" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".mkv" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".mod" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".mos" ProgId="Oculante.Image" ApplicationName="Oculante" />
+  <Association Identifier=".mov" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".MP2" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".mp2v" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".mp3" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".mp4" ProgId="Applications\mpv.exe" ApplicationName="MPV Player" />
+  <Association Identifier=".mp4v" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".mpa" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".MPE" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".mpeg" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".mpg" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".mpv2" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".mrw" ProgId="AppX9rkaq77s0jzh1tyccadx9ghba15r6t3h" ApplicationName="Photos" />
+  <Association Identifier=".mts" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".nef" ProgId="Oculante.Image" ApplicationName="Oculante" />
+  <Association Identifier=".nrw" ProgId="Oculante.Image" ApplicationName="Oculante" />
+  <Association Identifier=".oga" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".ogg" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".ogm" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".ogv" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".ogx" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".opus" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".orf" ProgId="AppX9rkaq77s0jzh1tyccadx9ghba15r6t3h" ApplicationName="Photos" />
+  <Association Identifier=".ori" ProgId="AppX9rkaq77s0jzh1tyccadx9ghba15r6t3h" ApplicationName="Photos" />
+  <Association Identifier=".pdf" ProgId="BravePDF.GXQPVXTGBEPAQFKOET2UNYTRJQ" ApplicationName="Brave" />
+  <Association Identifier=".pef" ProgId="AppX9rkaq77s0jzh1tyccadx9ghba15r6t3h" ApplicationName="Photos" />
+  <Association Identifier=".png" ProgId="Oculante.Image" ApplicationName="Oculante" />
+  <Association Identifier=".ps1" ProgId="AppXxf01pj590w7z9mxmyv3nx0a9ewj3e51g" ApplicationName="Notepad" />
+  <Association Identifier=".psd1" ProgId="AppXc9vj55m1n3559gcjff0scsqeket80zp7" ApplicationName="Notepad" />
+  <Association Identifier=".psm1" ProgId="AppX1b0e9ytcwx0wcmvkdey0h6af04t1ta3z" ApplicationName="Notepad" />
+  <Association Identifier=".raf" ProgId="Oculante.Image" ApplicationName="Oculante" />
+  <Association Identifier=".raw" ProgId="Oculante.Image" ApplicationName="Oculante" />
+  <Association Identifier=".rle" ProgId="AppXcesbfs704v2mjbts9dkr42s9vmrhxbkj" ApplicationName="Paint" />
+  <Association Identifier=".rw2" ProgId="AppX9rkaq77s0jzh1tyccadx9ghba15r6t3h" ApplicationName="Photos" />
+  <Association Identifier=".rwl" ProgId="AppX9rkaq77s0jzh1tyccadx9ghba15r6t3h" ApplicationName="Photos" />
+  <Association Identifier=".scp" ProgId="AppX4ztfk9wxr86nxmzzq47px0nh0e58b8fw" ApplicationName="Notepad" />
+  <Association Identifier=".sr2" ProgId="Oculante.Image" ApplicationName="Oculante" />
+  <Association Identifier=".srf" ProgId="Oculante.Image" ApplicationName="Oculante" />
+  <Association Identifier=".srw" ProgId="AppX9rkaq77s0jzh1tyccadx9ghba15r6t3h" ApplicationName="Photos" />
+  <Association Identifier=".svg" ProgId="BraveFile" ApplicationName="Brave" />
+  <Association Identifier=".thumb" ProgId="AppX43hnxtbyyps62jhe9sqpdzxn1790zetc" ApplicationName="Photos" />
+  <Association Identifier=".tif" ProgId="Oculante.Image" ApplicationName="Oculante" />
+  <Association Identifier=".tiff" ProgId="Oculante.Image" ApplicationName="Oculante" />
+  <Association Identifier=".tod" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".TS" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".TTS" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".txt" ProgId="Applications\notepad++.exe" ApplicationName="Notepad++" />
+  <Association Identifier=".url" ProgId="InternetShortcut" ApplicationName="Internet Browser" />
+  <Association Identifier=".wav" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".wdp" ProgId="AppX43hnxtbyyps62jhe9sqpdzxn1790zetc" ApplicationName="Photos" />
+  <Association Identifier=".webm" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".webp" ProgId="Oculante.Image" ApplicationName="Oculante" />
+  <Association Identifier=".wm" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".wma" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".wmf" ProgId="AppXcesbfs704v2mjbts9dkr42s9vmrhxbkj" ApplicationName="Paint" />
+  <Association Identifier=".wmv" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".WPL" ProgId="AppXqj98qxeaynz6dv4459ayz6bnqxbyaqcs" ApplicationName="Media Player" />
+  <Association Identifier=".wtx" ProgId="AppX4ztfk9wxr86nxmzzq47px0nh0e58b8fw" ApplicationName="Notepad" />
+  <Association Identifier=".xht" ProgId="BraveHTML.GXQPVXTGBEPAQFKOET2UNYTRJQ" ApplicationName="Brave" />
+  <Association Identifier=".xhtml" ProgId="BraveHTML.GXQPVXTGBEPAQFKOET2UNYTRJQ" ApplicationName="Brave" />
+  <Association Identifier=".xvid" ProgId="mpv.file" ApplicationName="MPV Player" />
+  <Association Identifier=".zip" ProgId="CompressedFolder" ApplicationName="Windows Explorer" />
+  <Association Identifier=".zpl" ProgId="AppXqj98qxeaynz6dv4459ayz6bnqxbyaqcs" ApplicationName="Media Player" />
+  <Association Identifier="http" ProgId="BraveHTML.GXQPVXTGBEPAQFKOET2UNYTRJQ" ApplicationName="Brave" />
+  <Association Identifier="https" ProgId="BraveHTML.GXQPVXTGBEPAQFKOET2UNYTRJQ" ApplicationName="Brave" />
+  <Association Identifier="ms-screenclip" ProgId="AppXfeq5vwnakrw6cy02kzhq8ekhhsremh62" ApplicationName="Snipping Tool" />
+  <Association Identifier="mswindowsmusic" ProgId="AppXtggqqtcfspt6ks3fjzyfppwc05yxwtwy" ApplicationName="Media Player" />
+</DefaultAssociations>

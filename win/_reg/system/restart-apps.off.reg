@@ -1,0 +1,7 @@
+Windows Registry Editor Version 5.00
+
+; Do not reopen restartable apps when signing back in (Windows default)
+; applies: next sign-in after a sign-out or restart
+
+[HKEY_CURRENT_USER\Software\Microsoft\Windows NT\CurrentVersion\Winlogon]
+"RestartApps"=dword:00000000

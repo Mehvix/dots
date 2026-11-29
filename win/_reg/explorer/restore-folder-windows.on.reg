@@ -1,0 +1,7 @@
+Windows Registry Editor Version 5.00
+
+; Restore previous folder windows at logon
+; applies: next sign-in after a sign-out or restart
+
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced]
+"PersistBrowsers"=dword:00000001

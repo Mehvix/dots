@@ -1,0 +1,7 @@
+Windows Registry Editor Version 5.00
+
+; Turn off recent item tracking for Start, Jump Lists, and File Explorer
+; applies: explorer restart
+
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced]
+"Start_TrackDocs"=dword:00000000

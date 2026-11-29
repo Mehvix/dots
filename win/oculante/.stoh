@@ -1,0 +1,2 @@
+# Track preferences only; leave config_volatile.json on each machine.
+%LOCALAPPDATA%\oculante

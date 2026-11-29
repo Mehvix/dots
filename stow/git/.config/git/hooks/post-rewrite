@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# git pull --rebase uses post-rewrite when it rewrites local commits.
+[[ $1 == rebase ]] || exit 0
+# Drain the rewritten commit list before running the check.
+while IFS= read -r _; do :; done
+exec "$(dirname -- "$0")/post-merge"

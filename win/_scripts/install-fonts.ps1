@@ -1,7 +1,6 @@
 #!/usr/bin/env pwsh
 
-$scriptPath = Split-Path -Parent $MyInvocation.MyCommand.Path
-$stohCmd = Join-Path $scriptPath "stoh.cmd"
+$stohCmd = Join-Path (Split-Path -Parent $PSScriptRoot) 'stoh.cmd'
 
 $isAdmin = ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 

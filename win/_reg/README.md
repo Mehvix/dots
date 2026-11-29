@@ -1,15 +1,36 @@
 # registry
 
-
-```pwsh
-reg import explorer/show-file-extensions.on.reg     # or double-click
-reg import explorer/show-file-extensions.off.reg    # revert to Windows default
+```powershell
+reg import explorer/show-file-extensions.on.reg   # apply (or double-click)
+reg import explorer/show-file-extensions.off.reg  # revert to Windows default
 ```
 
-- `admin` files touch HKLM: run from an elevated shell.
+- `admin`: touches HKLM; run elevated.
 - `explorer restart`: `taskkill /f /im explorer.exe; start explorer`.
-- `.off.reg` restores the Windows default (explicit value, or deletes the value/key).
-- Header of each file: description, when it takes effect, `admin` if needed.
+- File headers list description, effect timing, and `admin` if needed.
+
+## Status TUI
+
+From repo root: `.\win\_reg\status.cmd` (requires `uv`; also `uv run --script win/_reg/status.py` or `./win/_reg/status.py` in Git Bash). Pass `--list` for plain text.
+
+- `↑`/`↓` select, `Enter` toggle (`on`/`off`), `E` run `.on`, `X` run `.off`, `R` refresh, `D` dump snapshot, `Q` quit.
+- Changes prompt for confirmation. Run elevated (same account) for HKLM tweaks. Restarts, sign-outs, and reboots are manual.
+- States: `on`/`off` (all entries match; for `clipboard-history` and `nav-pane-expand`, missing and `0` both count as `off`), `other` (neither), `both`, `unknown`. Compares stored registry values (or active power plan for `ultimate-performance`), not live session state.
+
+## Snapshot
+
+```powershell
+.\win\_reg\status.cmd --dump                      # refresh win/_reg/registry.snapshot.json
+.\win\_reg\status.cmd --dump C:\Temp\before.json  # write to existing dir
+```
+
+Read-only diff snapshot of keys/values referenced by `.reg` tweaks (`null` = absent, `""` = default value, `type` = registry type number, binary = hex). Review `git diff -- win/_reg/registry.snapshot.json` before committing.
+
+## Adding tweaks
+
+Inspect live values with `reg query "<key>" /v <value>` and add minimal `.on.reg`/`.off.reg` pairs rather than exporting whole branches. Track persistent settings only, not session state.
+
+## Tweaks
 
 | tweak | effect | applies |
 |---|---|---|
@@ -22,6 +43,7 @@ reg import explorer/show-file-extensions.off.reg    # revert to Windows default
 | `explorer/compact-mode` | Compact Explorer view (less padding) | explorer restart |
 | `explorer/classic-context-menu` | Classic right-click menu (no 'Show more options') | explorer restart |
 | `explorer/no-shortcut-suffix` | New shortcuts are not named '... - Shortcut' | explorer restart |
+| `explorer/restore-folder-windows` | Restore previous File Explorer windows at logon | next sign-in |
 | `taskbar/align-left` | Left-align taskbar icons / Start | immediate |
 | `taskbar/hide-task-view` | Hide Task View button | immediate |
 | `taskbar/hide-widgets` | Hide Widgets button (24H2+ UCPD may deny the write; use Settings then) | immediate |
@@ -29,7 +51,8 @@ reg import explorer/show-file-extensions.off.reg    # revert to Windows default
 | `taskbar/never-combine` | Never combine taskbar buttons (show labels), all monitors | explorer restart |
 | `taskbar/clock-seconds` | Show seconds in taskbar clock | explorer restart |
 | `taskbar/end-task` | 'End task' in taskbar right-click menu | immediate |
-| `taskbar/start-no-recommendations` | Start: no Recommended / recent docs, more pins | explorer restart |
+| `taskbar/start-no-recommendations` | Hide Start tips and similar recommendations, use More pins; leaves recent items alone | explorer restart |
+| `taskbar/start-no-recent-items` | Turn off recent item tracking for Start, Jump Lists, and File Explorer | explorer restart |
 | `taskbar/alttab-windows-only` | Alt+Tab shows windows only (no Edge tabs) | immediate |
 | `taskbar/no-snap-flyout` | No snap layouts flyout / snap suggestions (Win+arrow still works) | explorer restart |
 | `taskbar/no-aero-shake` | Disable shake-to-minimize | immediate |
@@ -46,6 +69,7 @@ reg import explorer/show-file-extensions.off.reg    # revert to Windows default
 | `input/no-sticky-keys-prompt` | No Sticky/Toggle/Filter Keys hotkey prompts (5x Shift etc.) | sign out |
 | `input/no-layout-hotkey` | Disable Alt+Shift / Ctrl+Shift input language switching | sign out |
 | `input/clipboard-history` | Enable clipboard history (Win+V) | immediate |
+| `system/restart-apps` | Reopen apps that support Windows' restart feature | next sign-in |
 | `system/long-paths` | Allow paths longer than 260 chars | reboot, admin |
 | `system/developer-mode` | Developer mode (unelevated symlinks, sideloading) | immediate, admin |
 | `system/no-power-throttling` | Disable power throttling (EcoQoS) of background processes | reboot, admin |

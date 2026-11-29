@@ -11,6 +11,9 @@ _blesh="${BLESH_DIR:-$HOME/.local/share/blesh}/ble.sh"; [[ -f $_blesh ]] && sour
 
 source "$HOME/.profile"
 
+if [[ $OSTYPE == msys* || $OSTYPE == cygwin* ]] && [[ -f $HOME/dots/win/stoh.py ]] && command -v uv >/dev/null; then
+  uv run --offline --script "$HOME/dots/win/stoh.py" status --all --brief >&2
+fi
 
 # History
 export HISTSIZE=100000

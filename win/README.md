@@ -1,102 +1,99 @@
 # stoh
 
-Windows config tracker. GNU stow inspired. Copies rather than symlinks.
+Windows config tracker (GNU stow-inspired; copies instead of symlinks).
 
 ## Layout
 
 ```
 win/
   stoh.py
-  <package>/
-    .stoh            # manifest
-    <files...>       # mirror of subtree under target
+  _scripts/      # standalone PowerShell scripts
+  <pkg>/
+    .stoh        # manifest
+    <files...>   # mirror of subtree under target
 ```
 
 ## Manifest (`.stoh`)
 
-`%VAR%`, `$VAR`, and `~` are expanded everywhere. Lines starting with `#` and
-blank lines are ignored.
+Expands `%VAR%`, `$VAR`, and `~`. Ignores `#` comments and blank lines.
 
-### 1. Shorthand — one bare line
-
-Whole package -> target root:
-```
-%APPDATA%
-```
-
-### 2. Long form — `target =`
-
-Same as shorthand, but explicit. Required if you also use `source =`:
-```
-target = %USERPROFILE%
-```
-
-### 3. Per-subdir mappings
-
-Each top-level subdir of the source tree maps to its own root. Use when an
-app's config is split across multiple Windows roots:
-```
-roaming = %APPDATA%
-local   = %LOCALAPPDATA%
-home    = %USERPROFILE%
-```
-
-`target =` and per-subdir mappings are mutually exclusive.
-
-### 4. `source =` — point at a tree elsewhere in the repo
-
-By default the package directory **is** the source tree. `source =` redirects
-it, so a Windows-only `win/<pkg>/` package can install files that actually
-live under `dots/stow/<pkg>/` (shared with Linux). Path is relative to the
-package's `.stoh`.
-```
-source = ../../stow/system
-target = %USERPROFILE%
-```
-
-`collect` writes back to the source tree, so changes flow into the shared
-Linux config — no duplication.
-
-### 5. `ignore =` — machine-local lines
-
-Regex (repeatable), matched per line. Matching lines are skipped when
-comparing (`status`/`diff`/conflicts) and stripped on `collect`, so window
-positions, device GUIDs etc. never enter the repo. `install` writes the
-tracked file as-is; the app regenerates the stripped lines.
-```
-target = %ProgramFiles%\EqualizerAPO\config
-ignore = ^Window .* Position=
-ignore = ^Device( GUID)?=
-```
-
-### 6. `fonts = true` — font installation
-
-Special mode for installing font files to the Windows Fonts directory. When
-enabled, fonts are registered with Windows (via AddFontResource API) and
-copied to `C:\Windows\Fonts`.
+- **Bare line** (whole package -> target root):
+  ```
+  %APPDATA%
+  ```
+- **Explicit target** (required when using `source =`):
+  ```
+  target = %USERPROFILE%
+  ```
+- **Per-subdir mappings** (mutually exclusive with `target =`):
+  ```
+  roaming = %APPDATA%
+  local   = %LOCALAPPDATA%
+  home    = %USERPROFILE%
+  ```
+- **External source** (relative to `.stoh`; shares files with `stow/`, `collect` writes back to source):
+  ```
+  source = ../../stow/system
+  target = %USERPROFILE%
+  ```
+- **Ignore lines** (repeatable per-line regex; skipped in diff/status/conflicts, stripped on `collect`):
+  ```
+  target = %ProgramFiles%\EqualizerAPO\config
+  ignore = ^Window .* Position=
+  ignore = ^Device( GUID)?=
+  ```
+- **Fonts mode** (copies to `C:\Windows\Fonts` and registers via `AddFontResource`; requires admin):
+  ```
+  fonts = true
+  ```
 
 ## Commands
 
-```
-./stoh.py list              # show packages + targets
+```sh
+./stoh.py list              # packages + targets
 ./stoh.py status <pkg>      # per-file: ok / differs / missing
+./stoh.py status --all --brief  # differing/missing only
+./stoh.py diff --all        # live vs repo diff
 ./stoh.py install <pkg>     # copy package -> system (prompts on conflict)
-./stoh.py collect <pkg>     # pull live files back into package
+./stoh.py collect <pkg>     # pull tracked files back into package
 ./stoh.py evict <pkg>       # delete gitignored files from package
 ```
 
-Flags: `--all`, `-n` (dry run), `-f` (force, no prompts).
-
+Flags: `--all`, `-n` (dry run), `-f` (force).
 
 ## Workflow
 
-1. **New package:** `mkdir win/foo && echo '%APPDATA%\Foo' > win/foo/.stoh`,
-   then manually copy in the files you want to track.
-2. **Sync changes back from disk:** `./stoh.py collect foo`.
-3. **Apply on a fresh machine:** `./stoh.py install --all`.
-4. **App writes junk into a tracked tree:** add it to `.gitignore`, then
-   `./stoh.py evict foo` to drop it from the package.
+1. **New package:** `mkdir win/foo && echo '%APPDATA%\Foo' > win/foo/.stoh`, copy in files to track.
+2. **Sync from disk:** `./stoh.py collect foo` (only refreshes already-tracked files; new files are opt-in).
+3. **Fresh machine:** `./stoh.py install --all`.
+4. **Drop junk:** add to `.gitignore`, then `./stoh.py evict foo`.
 
-`collect` only refreshes files **already** in the package — new files on
-disk are intentional opt-in. After tweaking an app, `git status` will show
-any new artifacts; gitignore them or `git add` them.
+### Drift checks
+
+PowerShell and Git Bash run a read-only background check on startup (requires `uv`).
+
+Enable Git hooks (`post-merge`, `post-rewrite`) from repo root:
+
+```sh
+git config --local core.hooksPath stow/git/.config/git/hooks
+```
+
+## Remove Microsoft Store (optional)
+
+Elevated Windows PowerShell from repo root (existing accounts only):
+
+```powershell
+.\win\_scripts\remove-microsoft-store.ps1 -WhatIf  # preview
+.\win\_scripts\remove-microsoft-store.ps1
+```
+
+## Default app associations
+
+From repo root (default: `win/default-app-associations.xml`; supports `-Path`, `-WhatIf`):
+
+```powershell
+.\win\_scripts\default-app-associations.ps1 Export  # elevated: export via DISM
+.\win\_scripts\default-app-associations.ps1 Import  # normal shell: restore to current account
+```
+
+`Import` needs apps installed first, Python on `PATH`, and [UserChoiceLatestHash](https://github.com/cssxn/UserChoiceLatestHash) (prompted download; `-HashTool`). Auto-registers portable `Oculante.Image` (`-OculanteExecutable`).

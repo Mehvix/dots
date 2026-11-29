@@ -1,0 +1,239 @@
+{
+  "HKEY_CURRENT_USER\\Control Panel\\Accessibility\\Keyboard Response": {
+    "Flags": {
+      "data": "122",
+      "type": 1
+    }
+  },
+  "HKEY_CURRENT_USER\\Control Panel\\Accessibility\\StickyKeys": {
+    "Flags": {
+      "data": "506",
+      "type": 1
+    }
+  },
+  "HKEY_CURRENT_USER\\Control Panel\\Accessibility\\ToggleKeys": {
+    "Flags": {
+      "data": "58",
+      "type": 1
+    }
+  },
+  "HKEY_CURRENT_USER\\Control Panel\\Desktop": {
+    "AutoEndTasks": {
+      "data": "1",
+      "type": 1
+    },
+    "DragFullWindows": {
+      "data": "1",
+      "type": 1
+    },
+    "HungAppTimeout": {
+      "data": "2000",
+      "type": 1
+    },
+    "JPEGImportQuality": null,
+    "MenuShowDelay": {
+      "data": "0",
+      "type": 1
+    },
+    "UserPreferencesMask": {
+      "data": "9012038010000000",
+      "type": 3
+    },
+    "WaitToKillAppTimeout": {
+      "data": "2000",
+      "type": 1
+    }
+  },
+  "HKEY_CURRENT_USER\\Control Panel\\Desktop\\WindowMetrics": {
+    "MinAnimate": {
+      "data": "0",
+      "type": 1
+    }
+  },
+  "HKEY_CURRENT_USER\\Control Panel\\Keyboard": {
+    "KeyboardDelay": {
+      "data": "0",
+      "type": 1
+    },
+    "KeyboardSpeed": {
+      "data": "31",
+      "type": 1
+    }
+  },
+  "HKEY_CURRENT_USER\\Control Panel\\Mouse": {
+    "MouseSpeed": {
+      "data": "0",
+      "type": 1
+    },
+    "MouseThreshold1": {
+      "data": "0",
+      "type": 1
+    },
+    "MouseThreshold2": {
+      "data": "0",
+      "type": 1
+    }
+  },
+  "HKEY_CURRENT_USER\\Keyboard Layout\\Toggle": {
+    "Hotkey": {
+      "data": "3",
+      "type": 1
+    },
+    "Language Hotkey": {
+      "data": "3",
+      "type": 1
+    },
+    "Layout Hotkey": {
+      "data": "3",
+      "type": 1
+    }
+  },
+  "HKEY_CURRENT_USER\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}": {},
+  "HKEY_CURRENT_USER\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32": {
+    "": {
+      "data": "",
+      "type": 1
+    }
+  },
+  "HKEY_CURRENT_USER\\Software\\Microsoft\\Clipboard": {
+    "EnableClipboardHistory": null
+  },
+  "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon": {
+    "RestartApps": {
+      "data": 1,
+      "type": 4
+    }
+  },
+  "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer": {
+    "ShowFrequent": null,
+    "ShowRecent": null
+  },
+  "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced": {
+    "DisallowShaking": null,
+    "EnableSnapAssistFlyout": null,
+    "Hidden": {
+      "data": 1,
+      "type": 4
+    },
+    "HideFileExt": {
+      "data": 0,
+      "type": 4
+    },
+    "LaunchTo": null,
+    "MMTaskbarGlomLevel": null,
+    "MultiTaskingAltTabFilter": null,
+    "NavPaneExpandToCurrentFolder": {
+      "data": 0,
+      "type": 4
+    },
+    "PersistBrowsers": {
+      "data": 1,
+      "type": 4
+    },
+    "ShowSecondsInSystemClock": null,
+    "ShowTaskViewButton": null,
+    "SnapAssist": null,
+    "Start_IrisRecommendations": {
+      "data": 0,
+      "type": 4
+    },
+    "Start_Layout": null,
+    "Start_TrackDocs": {
+      "data": 1,
+      "type": 4
+    },
+    "TaskbarAl": {
+      "data": 0,
+      "type": 4
+    },
+    "TaskbarAnimations": {
+      "data": 0,
+      "type": 4
+    },
+    "TaskbarDa": {
+      "data": 0,
+      "type": 4
+    },
+    "TaskbarGlomLevel": null,
+    "UseCompactMode": null
+  },
+  "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings": {
+    "TaskbarEndTask": {
+      "data": 1,
+      "type": 4
+    }
+  },
+  "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\CabinetState": {
+    "FullPath": {
+      "data": 1,
+      "type": 4
+    }
+  },
+  "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\NamingTemplates": null,
+  "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects": {
+    "VisualFXSetting": {
+      "data": 3,
+      "type": 4
+    }
+  },
+  "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Search": {
+    "SearchboxTaskbarMode": {
+      "data": 0,
+      "type": 4
+    }
+  },
+  "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize": {
+    "AppsUseLightTheme": {
+      "data": 0,
+      "type": 4
+    },
+    "EnableTransparency": {
+      "data": 0,
+      "type": 4
+    },
+    "SystemUsesLightTheme": {
+      "data": 0,
+      "type": 4
+    }
+  },
+  "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AppModelUnlock": {
+    "AllowDevelopmentWithoutDevLicense": {
+      "data": 1,
+      "type": 4
+    }
+  },
+  "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System": {
+    "VerboseStatus": {
+      "data": 1,
+      "type": 4
+    }
+  },
+  "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\FileSystem": {
+    "LongPathsEnabled": {
+      "data": 1,
+      "type": 4
+    }
+  },
+  "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers": {
+    "HwSchMode": null
+  },
+  "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Keyboard Layout": {
+    "Scancode Map": {
+      "data": "0000000000000000030000000e003a003a00460000000000",
+      "type": 3
+    }
+  },
+  "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling": null,
+  "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power": {
+    "HiberbootEnabled": {
+      "data": 1,
+      "type": 4
+    }
+  },
+  "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\TimeZoneInformation": {
+    "RealTimeIsUniversal": {
+      "data": 1,
+      "type": 4
+    }
+  }
+}

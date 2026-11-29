@@ -153,6 +153,11 @@ function Invoke-Ssh {
 function s { Invoke-Ssh @args }
 function se { s etx @args }
 
+function ws  { winget search --source winget @args }
+function wi  { winget install --source winget @args }
+function wu  { winget update --source winget @args }
+function wua { winget upgrade --source winget --all @args }
+
 # git
 'gl', 'gp', 'gcm' | ForEach-Object { Remove-Item "Alias:$_" -Force -ErrorAction SilentlyContinue }
 #^free up built-in aliases we want to reuse (they're ReadOnly, hence Remove-Item -Force)
@@ -177,3 +182,16 @@ function gya  { git cherry-pick --abort }
 
 function vp { nvim $PROFILE }
 function rp { . $PROFILE }
+
+# at interactive startup:
+if ($IsWindows -and $Host.Name -eq 'ConsoleHost' -and
+    -not [Console]::IsInputRedirected -and -not [Console]::IsOutputRedirected) {
+    $stohArgs = [Environment]::GetCommandLineArgs()
+    $stohPath = "$HOME\dots\win\stoh.py"
+    if (-not ($stohArgs -match '^-(NonInteractive|noni)$') -and
+        (($stohArgs -match '^-(NoExit|noe)$') -or -not ($stohArgs -match '^-(Command|c|EncodedCommand|e|ec|File|f|CommandWithArgs|cwa)$')) -and
+        (Test-Path -LiteralPath $stohPath -PathType Leaf) -and (Get-Command uv -ErrorAction SilentlyContinue)) {
+        & uv run --offline --script $stohPath status --all --brief
+    }
+    Remove-Variable stohArgs, stohPath
+}

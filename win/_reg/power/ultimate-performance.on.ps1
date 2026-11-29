@@ -25,12 +25,22 @@ if (-not $guid) {
 powercfg -setactive $guid
 if ($LASTEXITCODE) { Write-Error "could not activate $guid (power plan may be enforced by policy)"; exit 1 }
 
-# AC only; battery behavior untouched.
-powercfg -setacvalueindex $guid SUB_PROCESSOR PROCTHROTTLEMIN 5   # plan defaults to 100 (always max clock); let it idle down
-powercfg -setacvalueindex $guid 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 0  # USB selective suspend off
-powercfg -setacvalueindex $guid SUB_PCIEXPRESS ASPM 0                                                          # PCIe link state PM off
-powercfg -change standby-timeout-ac 0
-powercfg -change hibernate-timeout-ac 0
-powercfg -setactive $guid
+$failed = $false
+function Set-PowerSetting {
+    & powercfg @args
+    if ($LASTEXITCODE) {
+        Write-Warning "powercfg $args failed (exit $LASTEXITCODE)"
+        $script:failed = $true
+    }
+}
 
-powercfg /getactivescheme
+# AC only; battery behavior untouched. Try all settings, but report any partial failure.
+Set-PowerSetting -setacvalueindex $guid SUB_PROCESSOR PROCTHROTTLEMIN 5  # let the CPU idle down
+Set-PowerSetting -setacvalueindex $guid 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 0  # USB selective suspend off
+Set-PowerSetting -setacvalueindex $guid SUB_PCIEXPRESS ASPM 0  # PCIe link state PM off
+Set-PowerSetting -change standby-timeout-ac 0
+Set-PowerSetting -change hibernate-timeout-ac 0
+Set-PowerSetting -setactive $guid
+
+Set-PowerSetting /getactivescheme
+if ($failed) { exit 1 }

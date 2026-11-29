@@ -3,7 +3,9 @@
 import contextlib
 import ctypes
 import io
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import Mock, patch
 
 import stoh
@@ -27,6 +29,33 @@ class FontNotificationTests(unittest.TestCase):
             with contextlib.redirect_stdout(output):
                 stoh._notify_font_change()
         self.assertIn("warning:", output.getvalue())
+
+
+class BriefStatusTests(unittest.TestCase):
+    def test_only_drift_is_printed_and_clean_is_silent(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            pkg, live = root / "sample", root / "live"
+            pkg.mkdir()
+            live.mkdir()
+            mapping = stoh.Mapping("", live, pkg)
+            (pkg / "same").write_text("same", encoding="utf-8")
+            (live / "same").write_text("same", encoding="utf-8")
+            output = io.StringIO()
+            with patch.object(stoh, "parse_manifest", return_value=[mapping]), contextlib.redirect_stdout(output):
+                self.assertEqual(stoh.cmd_status([pkg], brief=True), 0)
+                self.assertEqual(output.getvalue(), "")
+                (pkg / "changed").write_text("repo", encoding="utf-8")
+                (live / "changed").write_text("live", encoding="utf-8")
+                (pkg / "absent").touch()
+                self.assertEqual(stoh.cmd_status([pkg], brief=True), 0)
+            self.assertCountEqual(output.getvalue().splitlines(), [
+                "stoh: [differs] sample: changed", "stoh: [missing] sample: absent",
+            ])
+
+    def test_woff2_is_not_a_windows_installable_font(self):
+        self.assertFalse(stoh.is_font_file(Path("font.woff2")))
+        self.assertTrue(stoh.is_font_file(Path("font.ttf")))
 
 
 if __name__ == "__main__":

@@ -14,6 +14,7 @@ stow/tmux/.config/tmux/plugins/
 stow/zsh/.zsh/cache
 stow/yt-dlp/.config/yt-dlp/done.txt
 win/winget/.ignore
+win/winget/.start-menu-ignore
 
 # host-local rg skip list
 stow/ripgrep/.config/rg/ignore

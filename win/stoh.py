@@ -249,7 +249,7 @@ def copy_filtered(src: Path, dst: Path, ignore: Ignore = ()) -> None:
 # ---------- font installation ----------
 
 
-FONT_EXTENSIONS = {".ttf", ".otf", ".ttc", ".woff", ".woff2"}
+FONT_EXTENSIONS = {".ttf", ".otf", ".ttc", ".otc"}
 
 
 def is_font_file(path: Path) -> bool:
@@ -463,32 +463,32 @@ def show_diff(a: Path, b: Path, ignore: Ignore = ()) -> None:
 def cmd_install(pkgs: list[Path], prompter: Prompter) -> int:
     n_copied = n_skipped = n_same = 0
     n_fonts_installed = n_fonts_skipped = 0
-    
+
     for pkg in pkgs:
         print(f"=== {pkg.name} ===", flush=True)
         for m in parse_manifest(pkg):
             src_root = m.src_root()
-            
+
             if m.fonts_mode:
                 # Font installation mode
                 if not src_root.exists():
                     print(f"[{pkg.name}] skip: {src_root} (no source)")
                     continue
-                
+
                 for src in walk_files(src_root):
                     if not is_font_file(src):
                         continue
-                    
+
                     action = "would install font" if prompter.dry else "check/install font"
                     print(f"  {action} {src.name}", flush=True)
                     installed = install_font_windows(src, dry=prompter.dry)
-                    
+
                     if installed:
                         n_fonts_installed += 1
                     else:
                         n_fonts_skipped += 1
                 continue
-            
+
             # Regular file installation mode
             dst_root = m.dst_root()
             if not src_root.exists():
@@ -511,7 +511,7 @@ def cmd_install(pkgs: list[Path], prompter: Prompter) -> int:
                     dst.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copy2(src, dst)
                 n_copied += 1
-    
+
     if n_fonts_installed > 0 or n_fonts_skipped > 0:
         print(f"\ninstall: {n_copied} copied, {n_skipped} skipped, {n_same} unchanged, "
               f"{n_fonts_installed} fonts installed, {n_fonts_skipped} fonts already installed")
@@ -553,15 +553,24 @@ def cmd_collect(pkgs: list[Path], prompter: Prompter) -> int:
     return 0
 
 
-def cmd_status(pkgs: list[Path]) -> int:
-    fonts_dir = get_windows_fonts_dir()
+def cmd_status(pkgs: list[Path], brief: bool = False) -> int:
+    def report(pkg: Path, path: Path, state: str) -> None:
+        if brief:
+            if state != "ok":
+                print(f"stoh: [{state}] {pkg.name}: {path}")
+        else:
+            print(f"    [{state}] {path}")
+
     for pkg in pkgs:
-        print(f"=== {pkg.name} ===")
+        if not brief:
+            print(f"=== {pkg.name} ===")
         for m in parse_manifest(pkg):
             src_root = m.src_root()
-            
+
             if m.fonts_mode:
-                print(f"  fonts -> {fonts_dir}")
+                fonts_dir = get_windows_fonts_dir()
+                if not brief:
+                    print(f"  fonts -> {fonts_dir}")
                 for tracked in walk_files(src_root):
                     if not is_font_file(tracked):
                         continue
@@ -572,11 +581,12 @@ def cmd_status(pkgs: list[Path]) -> int:
                         state = "ok"
                     else:
                         state = "differs"
-                    print(f"    [{state}] {tracked.name}")
+                    report(pkg, Path(tracked.name), state)
                 continue
-            
+
             dst_root = m.dst_root()
-            print(f"  {m.subpath or '.'} -> {dst_root}")
+            if not brief:
+                print(f"  {m.subpath or '.'} -> {dst_root}")
             for tracked in walk_files(src_root):
                 rel = tracked.relative_to(src_root)
                 live = dst_root / rel
@@ -586,7 +596,7 @@ def cmd_status(pkgs: list[Path]) -> int:
                     state = "ok"
                 else:
                     state = "differs"
-                print(f"    [{state}] {rel}")
+                report(pkg, rel, state)
     return 0
 
 
@@ -686,7 +696,7 @@ def cmd_list() -> int:
         ms = parse_manifest(pkg)
         redirected = ms[0].source != pkg
         suffix = f"  (source: {ms[0].source})" if redirected else ""
-        
+
         if ms[0].fonts_mode:
             print(f"  {pkg.name} -> {fonts_dir} (fonts){suffix}")
         elif len(ms) == 1 and ms[0].subpath == "":
@@ -719,6 +729,7 @@ def main() -> int:
     p_status = sub.add_parser("status", help="show diff/missing per tracked file")
     p_status.add_argument("packages", nargs="*")
     p_status.add_argument("--all", action="store_true")
+    p_status.add_argument("--brief", action="store_true", help="only report differing or missing files")
 
     p_diff = sub.add_parser("diff", help="show a unified diff for each differing file")
     p_diff.add_argument("packages", nargs="*")
@@ -747,7 +758,7 @@ def main() -> int:
     if args.cmd == "collect":
         return cmd_collect(pkgs, Prompter(args.force, args.dry_run))
     if args.cmd == "status":
-        return cmd_status(pkgs)
+        return cmd_status(pkgs, brief=args.brief)
     if args.cmd == "diff":
         return cmd_diff(pkgs)
     if args.cmd == "evict":
