@@ -54,6 +54,7 @@ Expands `%VAR%`, `$VAR`, and `~`. Ignores `#` comments and blank lines.
 ./stoh.py status <pkg>      # per-file: ok / differs / missing
 ./stoh.py status --all --brief  # differing/missing only
 ./stoh.py diff --all        # live vs repo diff
+./stoh.py sync [pkg ...]    # interactive drift review (defaults to all)
 ./stoh.py install <pkg>     # copy package -> system (prompts on conflict)
 ./stoh.py collect <pkg>     # pull tracked files back into package
 ./stoh.py evict <pkg>       # delete gitignored files from package

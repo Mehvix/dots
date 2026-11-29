@@ -137,14 +137,15 @@ end
 function find_and_add_entries()
     local path = mp.get_property("path", "")
     local dir, filename = utils.split_path(path)
+    local scan_dir = utils.join_path(mp.get_property("working-directory"), dir ~= "" and dir or ".")
     msg.trace(("dir: %s, filename: %s"):format(dir, filename))
     if o.disabled then
         msg.verbose("stopping: autoload disabled")
         return
-    elseif #dir == 0 then
+    elseif filename == "" or path:find("://", 1, true) then
         msg.verbose("stopping: not a local path")
         return
-    elseif is_dir_ignored(dir) then
+    elseif is_dir_ignored(scan_dir) then
         mp.msg.info("stopping: file is in an ignored directory")
         return
     end
@@ -164,7 +165,7 @@ function find_and_add_entries()
     msg.trace(("playlist-pos-1: %s, playlist: %s"):format(pl_current,
         utils.to_string(pl)))
 
-    local files = utils.readdir(dir, "files")
+    local files = utils.readdir(scan_dir, "files")
     if files == nil then
         msg.verbose("no other files in directory")
         return
@@ -205,7 +206,7 @@ function find_and_add_entries()
         for i = 1, MAXENTRIES do
             local file = files[current + i * direction]
             local pl_e = pl[pl_current + i * direction]
-            if file == nil or file[1] == "." then
+            if file == nil then
                 break
             end
 

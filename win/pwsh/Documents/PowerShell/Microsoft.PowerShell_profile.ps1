@@ -69,6 +69,10 @@ Set-PSReadLineOption -HistorySearchCursorMovesToEnd
 # guarded because it throws when output is redirected (scripts/CI).
 try { Set-PSReadLineOption -PredictionSource None } catch {}
 
+# tab cycle matches inline (rather than displaying all)
+Set-PSReadLineKeyHandler -Key Tab       -Function TabCompleteNext
+Set-PSReadLineKeyHandler -Key Shift+Tab -Function TabCompletePrevious
+
 # up/down = substring history search (zsh history-substring-search)
 Set-PSReadLineKeyHandler -Key UpArrow   -Function HistorySearchBackward
 Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
@@ -181,6 +185,7 @@ function gys  { git cherry-pick --skip }
 function gya  { git cherry-pick --abort }
 
 function vp { nvim $PROFILE }
+Remove-Item Alias:rp -Force -ErrorAction SilentlyContinue
 function rp { . $PROFILE }
 
 # at interactive startup:

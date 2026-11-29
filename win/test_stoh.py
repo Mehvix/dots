@@ -58,5 +58,20 @@ class BriefStatusTests(unittest.TestCase):
         self.assertTrue(stoh.is_font_file(Path("font.ttf")))
 
 
+class SyncLaunchTests(unittest.TestCase):
+    def test_passes_absolute_package_paths_to_uv_runner(self):
+        package = Path("win/sample")
+        with (
+            patch.object(stoh.sys.stdin, "isatty", return_value=True),
+            patch.object(stoh.sys.stdout, "isatty", return_value=True),
+            patch.object(stoh.shutil, "which", return_value="uv"),
+            patch.object(stoh.subprocess, "run", return_value=Mock(returncode=0)) as run,
+        ):
+            self.assertEqual(stoh.cmd_sync([package]), 0)
+        run.assert_called_once_with([
+            "uv", "run", "--script", str(stoh.WIN_DIR / "stoh_tui.py"), str(package.resolve()),
+        ])
+
+
 if __name__ == "__main__":
     unittest.main()

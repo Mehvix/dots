@@ -225,6 +225,21 @@
     [
         {
             "type": "remainingProfiles"
+        },
+        {
+            "type": "folder",
+            "name": "Run as administrator",
+            "entries":
+            [
+                {
+                    "type": "profile",
+                    "profile": "{2ecf283a-2f5d-441b-b678-cbe4ae86d082}"
+                },
+                {
+                    "type": "profile",
+                    "profile": "{edee2145-4085-4cb9-987b-25e2727beafb}"
+                }
+            ]
         }
     ],
     "profiles":
@@ -277,6 +292,26 @@
                 "guid": "{7f2a1b3c-9d4e-4a5b-8c6d-1e2f3a4b5c6d}",
                 "hidden": false,
                 "name": "PowerShell",
+                "startingDirectory": "%USERPROFILE%"
+            },
+            {
+                "commandline": "\"%ProgramFiles%\\Git\\bin\\bash.exe\" --login -i",
+                "guid": "{96ae63e1-4914-4b2e-a009-dbd66f0ccdef}",
+                "name": "Git Bash",
+                "startingDirectory": "%USERPROFILE%"
+            },
+            {
+                "commandline": "pwsh.exe",
+                "elevate": true,
+                "guid": "{2ecf283a-2f5d-441b-b678-cbe4ae86d082}",
+                "name": "PowerShell (Admin)",
+                "startingDirectory": "%USERPROFILE%"
+            },
+            {
+                "commandline": "\"%ProgramFiles%\\Git\\bin\\bash.exe\" --login -i",
+                "elevate": true,
+                "guid": "{edee2145-4085-4cb9-987b-25e2727beafb}",
+                "name": "Git Bash (Admin)",
                 "startingDirectory": "%USERPROFILE%"
             },
             {
