@@ -22,13 +22,13 @@ local function run(args)
     return nil, detail ~= '' and detail or result.error_string or ('exit ' .. result.status)
 end
 
-local function move(file)
-    if windows then
-        -- Encode the paths so spaces, Unicode and PowerShell metacharacters stay literal.
-        local function hex(path)
-            return (path:gsub('.', function(c) return ('%02x'):format(c:byte()) end))
-        end
-        local command = [=[
+local function hex(path)
+    -- Keep spaces, Unicode and PowerShell metacharacters literal.
+    return (path:gsub('.', function(c) return ('%02x'):format(c:byte()) end))
+end
+
+local function powershell(command)
+    local prelude = [=[
 $ErrorActionPreference = 'Stop'
 function Decode($hex) {
     $bytes = for ($i = 0; $i -lt $hex.Length; $i += 2) {
@@ -36,11 +36,28 @@ function Decode($hex) {
     }
     [Text.Encoding]::UTF8.GetString([byte[]]$bytes)
 }
-]=] .. ("$src = Decode '%s'; $dst = Decode '%s'; "):format(hex(file.source), hex(file.destination)) .. [[
+]=]
+    return run({'powershell.exe', '-NoProfile', '-NonInteractive', '-Command', prelude .. command})
+end
+
+local function trash(file)
+    if windows then
+        -- Keep shell dialogs enabled so Windows can warn when it cannot recycle a file.
+        return powershell(("$src = Decode '%s'; "):format(hex(file.source)) .. [[
+Add-Type -AssemblyName Microsoft.VisualBasic
+[Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile($src, 'AllDialogs', 'SendToRecycleBin', 'ThrowException')
+if ([IO.File]::Exists($src)) { throw 'File still exists' }
+]])
+    end
+    return run({'gio', 'trash', '--', file.source})
+end
+
+local function move(file)
+    if windows then
+        return powershell(("$src = Decode '%s'; $dst = Decode '%s'; "):format(hex(file.source), hex(file.destination)) .. [[
 [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($dst))
 [IO.File]::Move($src, $dst)
-]]
-        return run({'powershell.exe', '-NoProfile', '-NonInteractive', '-Command', command})
+]])
     end
 
     local ok, err = run({'mkdir', '-p', '--', file.dir})
@@ -52,7 +69,7 @@ function Decode($hex) {
     return true
 end
 
-mp.register_script_message('keep-current-file', function()
+local function queue_move(target)
     if pending then return end
     local path = mp.get_property('path')
     local index = mp.get_property_number('playlist-playing-pos', -1)
@@ -63,18 +80,22 @@ mp.register_script_message('keep-current-file', function()
 
     path = utils.join_path(mp.get_property('working-directory'), path)
     local parent, name = utils.split_path(path)
-    local folder = parent:gsub('[/\\]+$', ''):match('[^/\\]+$')
-    if (windows and folder and folder:lower() or folder) == 'keepers' then
-        return report('Already in keepers')
-    end
     local info = utils.file_info(path)
     if not info or not info.is_file then return report('No local file to move') end
-    local dir = utils.join_path(parent, 'keepers')
-    local destination = utils.join_path(dir, name)
-    if utils.file_info(destination) then return report('Already exists in keepers: ' .. name) end
 
-    pending = {id = entry.id, source = path, destination = destination, dir = dir,
-               name = name, idle = mp.get_property('idle')}
+    local file = {id = entry.id, source = path, name = name, target = target,
+                  idle = mp.get_property('idle')}
+    if target == 'keepers' then
+        local folder = parent:gsub('[/\\]+$', ''):match('[^/\\]+$')
+        if (windows and folder and folder:lower() or folder) == 'keepers' then
+            return report('Already in keepers')
+        end
+        file.dir = utils.join_path(utils.join_path(parent, '..'), 'keepers')
+        file.destination = utils.join_path(file.dir, name)
+        if utils.file_info(file.destination) then return report('Already exists in keepers: ' .. name) end
+    end
+
+    pending = file
     -- Unload first so Windows releases the file, and keep mpv alive for end-file.
     mp.set_property('idle', 'yes')
     local ok, err = mp.commandv('playlist-play-index', 'none')
@@ -83,7 +104,10 @@ mp.register_script_message('keep-current-file', function()
         pending = nil
         report('Could not unload file', err)
     end
-end)
+end
+
+mp.register_script_message('keep-current-file', function() queue_move('keepers') end)
+mp.register_script_message('trash-current-file', function() queue_move('Trash') end)
 
 mp.register_event('end-file', function(event)
     if not pending or event.playlist_entry_id ~= pending.id then return end
@@ -91,7 +115,8 @@ mp.register_event('end-file', function(event)
     pending = nil
     if event.reason == 'quit' then return end
 
-    local moved, err = move(file)
+    local action = file.target == 'Trash' and trash or move
+    local moved, err = action(file)
     local playlist = mp.get_property_native('playlist') or {}
     for i, entry in ipairs(playlist) do
         if entry.id == file.id then
@@ -103,9 +128,9 @@ mp.register_event('end-file', function(event)
         end
     end
     if moved then
-        report('Moved to keepers: ' .. file.name)
+        report('Moved to ' .. file.target .. ': ' .. file.name)
     else
-        report('Could not move to keepers', err)
+        report('Could not move to ' .. file.target, err)
     end
     mp.set_property('idle', file.idle)
 end)

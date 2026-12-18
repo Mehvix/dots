@@ -188,15 +188,7 @@ function vp { nvim $PROFILE }
 Remove-Item Alias:rp -Force -ErrorAction SilentlyContinue
 function rp { . $PROFILE }
 
-# at interactive startup:
-if ($IsWindows -and $Host.Name -eq 'ConsoleHost' -and
-    -not [Console]::IsInputRedirected -and -not [Console]::IsOutputRedirected) {
-    $stohArgs = [Environment]::GetCommandLineArgs()
-    $stohPath = "$HOME\dots\win\stoh.py"
-    if (-not ($stohArgs -match '^-(NonInteractive|noni)$') -and
-        (($stohArgs -match '^-(NoExit|noe)$') -or -not ($stohArgs -match '^-(Command|c|EncodedCommand|e|ec|File|f|CommandWithArgs|cwa)$')) -and
-        (Test-Path -LiteralPath $stohPath -PathType Leaf) -and (Get-Command uv -ErrorAction SilentlyContinue)) {
-        & uv run --offline --script $stohPath status --all --brief
-    }
-    Remove-Variable stohArgs, stohPath
+# Keep the uv/Python launch and full drift scan off the startup path.
+function stoh-check {
+    uv run --offline --script "$HOME\dots\win\stoh.py" status --all --brief
 }

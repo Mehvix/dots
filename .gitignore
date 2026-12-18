@@ -6,6 +6,7 @@ __pycache__
 
 blob.txt
 
+stow/mpv/.config/mpv/audio-mix-state.json
 stow/nvim/.vim/undo/
 stow/nvim/.vim/swap/
 stow/nvim/.vim/plugged/

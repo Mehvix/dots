@@ -1,0 +1,4 @@
+# FreeCAD Weekly's current Windows profile. Track user.cfg only.
+target = %APPDATA%\FreeCAD\v27-1
+# Don't collect local paths, recent-file entries, or screen position.
+ignore = ^\s*<FCText Name="(?:FileOpenSavePath|MRU\d+|Geometry)">

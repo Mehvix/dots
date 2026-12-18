@@ -71,9 +71,10 @@ Flags: `--all`, `-n` (dry run), `-f` (force).
 
 ### Drift checks
 
-PowerShell and Git Bash run a read-only background check on startup (requires `uv`).
+In PowerShell, run `stoh-check` for a read-only drift check (requires `uv`).
+PowerShell no longer scans at startup; Git Bash still does.
 
-Enable Git hooks (`post-merge`, `post-rewrite`) from repo root:
+For automatic checks after merges and rebases, enable the Git hooks from the repo root:
 
 ```sh
 git config --local core.hooksPath stow/git/.config/git/hooks

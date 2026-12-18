@@ -139,7 +139,7 @@
   "keep_edits": false,
   "title_format": "{APP} | {FULLPATH}",
   "info_enabled": false,
-  "edit_enabled": false,
+  "edit_enabled": true,
   "show_checker_background": true,
   "show_minimap": false,
   "show_frame": false,
